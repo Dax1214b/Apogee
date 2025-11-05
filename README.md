@@ -42,6 +42,7 @@ Interpreting satellite position and motion using TLEs
 
 Skyfield: Simulating orbits and satellite positions
 
-NumPy & Pandas: Data manipulation
+NumPy \& Pandas: Data manipulation
 
-Plotly: 3D orbit visualization
+Plotly: 3D orbit visualization....
+
