@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulation | Apogee.AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+</head>
+
+<body>
+    <canvas id="starfield"></canvas>
+
+    <nav class="navbar">
+        <div class="logo">Apogee<span class="highlight">.AI</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="simulation.html" class="active">Simulation</a></li>
+            <li><a href="models.html">Models</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <h1>Data <span class="gradient-text">Generation</span></h1>
+            <p class="subtitle">Procedural generation of infinite, labeled datasets.</p>
+        </section>
+
+        <section class="section-container">
+            <div class="content-wrapper">
+                <h2 class="section-title">Interactive Generator</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">Click on the canvas below to spawn celestial bodies.
+                    The system automatically generates bounding box annotations.</p>
+
+                <div class="simulator-container">
+                    <canvas id="sim-canvas"></canvas>
+                    <div class="sim-controls">
+                        <div class="control-group">
+                            <label>Object Type:</label>
+                            <select id="obj-type">
+                                <option value="planet">Planet</option>
+                                <option value="star">Star</option>
+                                <option value="debris">Debris</option>
+                            </select>
+                        </div>
+                        <div class="stats-panel">
+                            <p>Objects: <span id="obj-count">0</span></p>
+                            <p>Annotations: <span id="box-count">0</span></p>
+                        </div>
+                        <button id="clear-sim" class="secondary-btn">Clear Scene</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container alt-bg">
+            <div class="content-wrapper">
+                <h2 class="section-title">3D Procedural Generation</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">Real-time 3D rendering of procedurally generated
+                    planets using Three.js.</p>
+                <div id="three-container" class="three-container"></div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button id="randomize-planet" class="cta-button">Randomize Planet</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="content-wrapper">
+                <h2 class="section-title">Real vs. Simulated</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">Drag the slider to compare a real telescope image
+                    with our synthetic training data.</p>
+
+                <div class="comparison-slider">
+                    <div class="img-wrapper modified">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000&auto=format&fit=crop"
+                            alt="Simulated">
+                        <span class="label">Simulated</span>
+                    </div>
+                    <div class="img-wrapper original">
+                        <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1000&auto=format&fit=crop"
+                            alt="Real">
+                        <span class="label">Real Telescope</span>
+                    </div>
+                    <div class="handle">
+                        <div class="handle-line"></div>
+                        <div class="handle-circle">↔</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container alt-bg">
+            <div class="content-wrapper">
+                <h2 class="section-title">The Pipeline</h2>
+                <div class="grid-2-col">
+                    <div class="text-content">
+                        <h3>1. Procedural Generation</h3>
+                        <p>We use Blender's Python API to script scene generation. Parameters like lighting, camera
+                            angle, and object density are randomized to create planets, stars, asteroids, comets, and
+                            galaxies.</p>
+
+                        <h3>2. Automatic Annotation</h3>
+                        <p>Since the engine knows the exact 3D coordinates of every object, we can project these to 2D
+                            screen space to generate pixel-perfect bounding boxes (YOLO format).</p>
+                    </div>
+                    <div class="code-block">
+                        <pre><code># Blender Python API Example
+import bpy
+
+def spawn_planet():
+    bpy.ops.mesh.primitive_uv_sphere_add()
+    obj = bpy.context.active_object
+    obj.location = (random.uniform(-10, 10), ...)
+    
+    # Auto-calculate bounding box
+    bbox = calculate_bbox(obj)
+    save_annotation(bbox)</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Apogee Research.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

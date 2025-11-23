@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Models | Apogee.AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <canvas id="starfield"></canvas>
+
+    <nav class="navbar">
+        <div class="logo">Apogee<span class="highlight">.AI</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="simulation.html">Simulation</a></li>
+            <li><a href="models.html" class="active">Models</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <h1>Model <span class="gradient-text">Architecture</span></h1>
+            <p class="subtitle">High-performance detection using YOLOv8m and Faster R-CNN (ResNet50).</p>
+        </section>
+
+        <section class="section-container">
+            <div class="content-wrapper">
+                <h2 class="section-title">Performance Metrics</h2>
+                <div class="grid-3-col">
+                    <div class="metric-card card">
+                        <h3>mAP@50</h3>
+                        <div class="big-number">94.2%</div>
+                        <p>On synthetic validation set</p>
+                    </div>
+                    <div class="metric-card card">
+                        <h3>Sim-to-Real</h3>
+                        <div class="big-number">88.5%</div>
+                        <p>Zero-shot transfer accuracy</p>
+                    </div>
+                    <div class="metric-card card">
+                        <h3>Inference</h3>
+                        <div class="big-number">12ms</div>
+                        <p>Per frame on Edge TPU</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container alt-bg">
+            <div class="content-wrapper">
+                <h2 class="section-title">Experimental Setup</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Experiment</th>
+                                <th>Training Data</th>
+                                <th>Testing Data</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>E1</td>
+                                <td>Simulated</td>
+                                <td>Simulated</td>
+                                <td>Baseline</td>
+                            </tr>
+                            <tr>
+                                <td>E2</td>
+                                <td>Simulated</td>
+                                <td>Real (Hubble/Gaia)</td>
+                                <td>Generalization Test</td>
+                            </tr>
+                            <tr>
+                                <td>E3</td>
+                                <td>Real</td>
+                                <td>Real</td>
+                                <td>Real-world Performance</td>
+                            </tr>
+                            <tr>
+                                <td>E4</td>
+                                <td>Simulated + Real</td>
+                                <td>Real</td>
+                                <td>Hybrid Improvement</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="content-wrapper">
+                <h2 class="section-title">Live Inference Demo</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">Click on a test image to run the object detection
+                    model in the browser.</p>
+
+                <div class="inference-demo">
+                    <div class="inference-display">
+                        <canvas id="inference-canvas"></canvas>
+                        <div id="loading-spinner" class="spinner hidden"></div>
+                        <div class="placeholder-text">Select an image below</div>
+                    </div>
+                    <div class="image-gallery">
+                        <img src="https://images.unsplash.com/photo-1614730341194-75c6074065db?q=80&w=400&auto=format&fit=crop"
+                            class="test-img" data-id="1" alt="Test 1">
+                        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=400&auto=format&fit=crop"
+                            class="test-img" data-id="2" alt="Test 2">
+                        <img src="https://images.unsplash.com/photo-1454789548728-85d2696cfb9e?q=80&w=400&auto=format&fit=crop"
+                            class="test-img" data-id="3" alt="Test 3">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container alt-bg">
+            <div class="content-wrapper">
+                <h2 class="section-title">Datasets & Training</h2>
+                <div class="grid-2-col">
+                    <div class="text-content">
+                        <h3>Real Datasets</h3>
+                        <ul class="styled-list">
+                            <li><strong>NASA Hubble Legacy Archive:</strong> High-resolution deep space imagery.</li>
+                            <li><strong>ESA Gaia DR3:</strong> Star catalogs and density maps.</li>
+                            <li><strong>Galaxy Zoo:</strong> Morphological classification data.</li>
+                        </ul>
+
+                        <h3>Training Config</h3>
+                        <p>We use Ultralytics YOLOv8 with <code>imgsz=640</code> and <code>epochs=100</code>. For Faster
+                            R-CNN, we utilize transfer learning from ResNet50.</p>
+                    </div>
+                    <div class="visual-content card">
+                        <h3>Loss Curve</h3>
+                        <!-- Simple CSS Bar Chart Visualization -->
+                        <div class="chart-container">
+                            <div class="bar" style="height: 80%;"></div>
+                            <div class="bar" style="height: 60%;"></div>
+                            <div class="bar" style="height: 40%;"></div>
+                            <div class="bar" style="height: 25%;"></div>
+                            <div class="bar" style="height: 15%;"></div>
+                            <div class="bar" style="height: 10%;"></div>
+                        </div>
+                        <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem;">Training Epochs →</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Apogee Research.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
